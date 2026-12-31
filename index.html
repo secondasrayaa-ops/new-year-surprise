@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#ff9bc9;--purple:#b99aff;--white:#f8f3fa}
+*{box-sizing:border-box} body{margin:0;background:#050408;color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 15%,#4b1e6333,transparent 35%),radial-gradient(circle at 85% 80%,#a52e6930,transparent 35%);z-index:-1}
+.wrap{width:min(92%,560px);margin:0 auto;min-height:100vh;display:flex;align-items:center;padding:34px 0}
+.panel{width:100%;text-align:center;padding:30px 24px;border:1px solid #ffffff20;border-radius:25px;background:#100d16dd;box-shadow:0 20px 80px #0009;backdrop-filter:blur(12px);animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp(2rem,8vw,3rem);margin:12px 0;color:#ffd5e9}h2{font-size:1.8rem;color:#ffd5e9}
+p{line-height:1.75;color:#e5dce9}.small{font-size:.9rem;color:#bdb0c5}
+.hero{width:100%;height:230px;object-fit:cover;border-radius:18px;border:1px solid #ffffff20;margin-bottom:18px}
+input,textarea{width:100%;padding:15px 16px;border-radius:13px;border:1px solid #ffffff30;background:#09070d;color:white;font:inherit;outline:none;margin:10px 0}
+input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff9bc922}
+textarea{min-height:130px;resize:vertical}
+button{border:0;border-radius:999px;padding:13px 23px;margin:7px;background:linear-gradient(100deg,#f58cbd,#a88cf5);color:#170d1a;font-weight:700;font-size:1rem;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}button.secondary{background:#292130;color:#f7eafa;border:1px solid #ffffff25}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.hidden{display:none!important}
+.notice{margin:16px 0;padding:13px;border-radius:12px;background:#24182c;color:#ffd5e9}
+.message{text-align:left;white-space:pre-line;line-height:1.9;background:#0a0810;padding:20px;border-radius:17px;border:1px solid #ffffff18}
+.footer{font-size:.78rem;color:#9f91a7;margin-top:24px}
+.heart{font-size:2.3rem;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.16)}}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2b2031;border:1px solid #ffffff30;padding:12px 18px;border-radius:12px;display:none;max-width:90%;text-align:center;z-index:10}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="panel">
+<section id="welcome">
+  <img class="hero" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85" alt="Langit malam penuh bintang">
+  <div class="heart">♡</div><p class="small">A LITTLE SURPRISE FOR YOU</p>
+  <h1>Hey, you!</h1><p>Sebelum masuk, kasih tahu aku siapa yang datang. ❤️</p>
+  <input id="visitorName" maxlength="60" placeholder="Masukkan nama kamu" autocomplete="name">
+  <button onclick="goPassword()">Continue →</button>
+</section>
+
+<section id="passwordPage" class="hidden">
+  <div class="heart">✦</div><h2>One little thing...</h2>
+  <p>Do you still remember our special date?</p>
+  <input id="password" type="password" inputmode="numeric" maxlength="6" placeholder="6-digit password" autocomplete="off">
+  <p class="small">Masukkan tanggal yang kamu tahu 😉</p>
+  <button onclick="verifyPassword()">Unlock ❤️</button>
+  <div id="passwordError" class="notice hidden">Oops! Password-nya belum tepat. Coba lagi, sayang ❤️</div>
+</section>
+
+<section id="questionPage" class="hidden">
+  <div class="heart">♡</div><p class="small">JUST ONE QUESTION</p><h1 id="helloName">Hi!</h1>
+  <h2>Sayang sama Aqila?</h2><p>Jawab yang jujur, yaa.</p>
+  <div class="actions"><button onclick="chooseAnswer('Iya')">❤️ IYA</button><button class="secondary" onclick="chooseAnswer('Tidak')">💔 TIDAK</button></div>
+  <div id="answerNotice" class="notice hidden"></div>
+  <button id="openMessage" class="hidden" onclick="showPage('messagePage')">Buka Pesan 💌</button>
+</section>
+
+<section id="messagePage" class="hidden">
+  <div class="heart">✨</div><p class="small">A NEW CHAPTER BEGINS</p>
+  <h1>Happy New Year,<br><span id="messageName">my favorite person</span>!</h1>
+  <div class="message" id="letter"></div>
+  <p class="small" style="margin-top:20px">NOW, IT'S YOUR TURN 💌</p>
+  <p>Kalau kamu punya ucapan atau pesan tahun baru buat aku, tulis di sini. Ini opsional, kok.</p>
+  <textarea id="reply" maxlength="3000" placeholder="Write something for me..."></textarea>
+  <button onclick="sendReply()">Kirim Pesan ❤️</button>
+  <button class="secondary" onclick="showPage('goodbyePage')">Selesai</button>
+</section>
+
+<section id="goodbyePage" class="hidden">
+  <div class="heart">💗</div><h1>Thank you!</h1>
+  <p>Makasih sudah meluangkan waktu untuk membuka pesan kecil dari aku. Semoga tahun ini membawa banyak hal baik untuk kamu.</p>
+  <p class="small">With love, Aqila ❤️</p>
+</section>
+<div class="footer">Made with love, by Aqila ❤️</div>
+</main></div><div id="toast"></div>
+<script>
+/* GANTI URL INI setelah deploy Google Apps Script sebagai Web App */
+const SCRIPT_URL = "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI";
+
+let currentName = "";
+let currentAnswer = "";
+
+function showPage(id){
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+  setTimeout(()=>t.style.display="none",3500);
+}
+function goPassword(){
+  const n=document.getElementById("visitorName").value.trim();
+  if(!n){toast("Masukkan nama kamu dulu, ya ❤️");return;}
+  currentName=n;
+  showPage("passwordPage");
+}
+function jsonp(params){
+  return new Promise((resolve,reject)=>{
+    if(SCRIPT_URL.startsWith("PASTE_")){reject(new Error("URL Apps Script belum dipasang."));return;}
+    const cb="jsonp_"+Date.now()+"_"+Math.floor(Math.random()*100000);
+    const script=document.createElement("script");
+    const timeout=setTimeout(()=>{cleanup();reject(new Error("Koneksi ke Google Sheets gagal. Coba lagi."));},12000);
+    function cleanup(){clearTimeout(timeout);delete window[cb];script.remove();}
+    window[cb]=(data)=>{cleanup();resolve(data);};
+    params.callback=cb;
+    script.src=SCRIPT_URL+"?"+new URLSearchParams(params).toString();
+    script.onerror=()=>{cleanup();reject(new Error("Tidak bisa menghubungi Google Sheets."));};
+    document.body.appendChild(script);
+  });
+}
+async function verifyPassword(){
+  const pw=document.getElementById("password").value;
+  const err=document.getElementById("passwordError");
+  err.classList.add("hidden");
+  if(!/^\d{6}$/.test(pw)){err.textContent="Password harus terdiri dari 6 angka.";err.classList.remove("hidden");return;}
+  try{
+    const result=await jsonp({action:"verify",name:currentName,password:pw});
+    if(result.ok){
+      document.getElementById("helloName").textContent="Hi, "+currentName+"!";
+      document.getElementById("messageName").textContent=currentName;
+      showPage("questionPage");
+    }else{err.textContent="Oops! Password salah. Coba lagi, sayang ❤️";err.classList.remove("hidden");}
+  }catch(e){toast(e.message);}
+}
+async function chooseAnswer(answer){
+  currentAnswer=answer;
+  const notice=document.getElementById("answerNotice");
+  notice.textContent=answer==="Iya"?"Hehe, aku senang kamu jawab iya! ❤️":"Terima kasih ya, akhirnya aku tau jawaban kamu.";
+  notice.classList.remove("hidden");
+  document.getElementById("openMessage").classList.remove("hidden");
+  try{await jsonp({action:"answer",name:currentName,answer});}
+  catch(e){toast("Jawaban belum tersimpan ke spreadsheet: "+e.message);}
+}
+function showMessage(){
+  const text=`Happy New Year, ${currentName}! ❤️
+
+Nggak kerasa ya, kita sudah sampai di penghujung tahun dan sebentar lagi memulai cerita baru di tahun yang berbeda.
+
+Di tahun yang baru ini, aku berharap banyak hal baik datang ke kehidupan kamu. Semoga semua yang sedang kamu perjuangkan bisa menemukan jalannya, semua harapan yang belum tercapai bisa terwujud satu per satu, dan semoga kamu selalu diberikan kesehatan, kebahagiaan, serta kekuatan dalam menghadapi apa pun.
+
+Terima kasih sudah menjadi bagian dari cerita aku. Aku nggak tahu akan seperti apa perjalanan kita ke depannya, tapi aku berharap kita masih bisa saling mengenal, memahami, menjaga, dan menemani satu sama lain.
+
+Kalau ada hal yang kurang baik di tahun sebelumnya, semoga kita bisa belajar dan memperbaikinya bersama. Aku nggak meminta semuanya harus selalu sempurna, aku cuma berharap kita bisa terus berusaha menjadi lebih baik.
+
+Semoga tahun ini menjadi tahun yang penuh cerita indah untuk kita. I wish you all the happiness in the world.
+
+Once again, Happy New Year, my favorite person! ❤️
+
+— With love, Aqila`;
+  document.getElementById("letter").textContent=text;
+}
+document.getElementById("openMessage").addEventListener("click",showMessage);
+async function sendReply(){
+  const message=document.getElementById("reply").value.trim();
+  if(!message){toast("Kolom ucapan masih kosong. Mengirim pesan ini opsional, ya ❤️");return;}
+  try{
+    const result=await jsonp({action:"message",name:currentName,answer:currentAnswer,message});
+    if(result.ok){toast("Thank you for your little message. I'll keep it forever! ❤️");document.getElementById("reply").value="";}
+    else toast("Pesan belum berhasil disimpan. Coba lagi.");
+  }catch(e){toast(e.message);}
+}
+</script>
+</body></html>
