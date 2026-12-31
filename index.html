@@ -33,16 +33,16 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}button.secondary
 <section id="welcome">
   <img class="hero" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85" alt="Langit malam penuh bintang">
   <div class="heart">♡</div><p class="small">A LITTLE SURPRISE FOR YOU</p>
-  <h1>Hey, you!</h1><p>Sebelum masuk, kasih tahu aku siapa yang datang. ❤️</p>
+  <h1>Happy New Year 2027!</h1><p>Sebelum masuk, ketik dulu nama kamu disini❤️</p>
   <input id="visitorName" maxlength="60" placeholder="Masukkan nama kamu" autocomplete="name">
   <button onclick="goPassword()">Continue →</button>
 </section>
 
 <section id="passwordPage" class="hidden">
   <div class="heart">✦</div><h2>One little thing...</h2>
-  <p>Do you still remember our special date?</p>
+  <p>Do you remember your date of birth? </p>
   <input id="password" type="password" inputmode="numeric" maxlength="6" placeholder="6-digit password" autocomplete="off">
-  <p class="small">Masukkan tanggal yang kamu tahu 😉</p>
+  <p class="small">Masukkan tanggal lahir kamu 😉</p>
   <button onclick="verifyPassword()">Unlock ❤️</button>
   <div id="passwordError" class="notice hidden">Oops! Password-nya belum tepat. Coba lagi, sayang ❤️</div>
 </section>
@@ -75,7 +75,7 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}button.secondary
 </main></div><div id="toast"></div>
 <script>
 /* GANTI URL INI setelah deploy Google Apps Script sebagai Web App */
-const SCRIPT_URL = "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLIWkOQQ021Q7P80aW7TbNAXegc5wQw_HyESxPHz6sAHlWol3SVTqtI1fBKfqKyk2l/exec";
 
 let currentName = "";
 let currentAnswer = "";
